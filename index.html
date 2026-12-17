@@ -5,18 +5,23 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>云亭大厦 · L1 | Lift Lab</title>
     <link rel="icon" type="image/svg+xml" href="./logo.svg" />
-    <script type="module" crossorigin src="./assets/index-CKGSPiAK.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-M3g4yjUg.css">
+    <script type="module" crossorigin src="./assets/index-BEvBKJcy.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-69AQ69YE.css">
   </head>
   <body>
     <canvas id="world" aria-label="云亭大厦三维电梯厅" tabindex="0"></canvas>
     <canvas id="landmarks" aria-hidden="true" hidden></canvas>
     <header>
-      <div class="glass brand">
+      <a
+        class="glass brand"
+        id="districtLink"
+        href="./index.html?hub=1"
+        title="进入街区、造梯与作品广场"
+      >
         <img src="./logo.svg" alt="" />
-        <div><strong>云亭大厦</strong><small>YUNTING TOWER</small></div>
+        <div><strong>云亭大厦</strong><small>街区 · 造梯 · 作品 ›</small></div>
         <span class="lift">L1</span>
-      </div>
+      </a>
       <nav class="glass" aria-label="相机视角">
         <button data-view="fp" title="第一人称" data-icon="fp">漫游</button>
         <button data-view="free" title="自由相机" data-icon="cam">自由</button>
@@ -98,6 +103,7 @@
         </div>
         <button class="primary" id="board" hidden></button>
         <div id="cab" hidden>
+          <button id="floorPicker" hidden aria-controls="floors" aria-expanded="false">选层</button>
           <div id="floors"></div>
           <button id="open" data-icon="open" title="开门" aria-label="开门"></button>
           <button id="close" data-icon="close" title="关门" aria-label="关门"></button>
@@ -117,7 +123,7 @@
     <dialog class="glass">
       <form method="dialog"><button data-icon="x" aria-label="关闭操作说明"></button></form>
       <h2>探索云亭大厦</h2>
-      <p>点击墙上的按钮或用下方控制栏呼梯。开门后走进轿厢，选择 1–6 层，抵达后走出即可。</p>
+      <p>点击墙上的按钮或用下方控制栏呼梯。开门后走进轿厢，选择目的层，抵达后走出即可。</p>
       <dl>
         <dt>触屏</dt>
         <dd>
@@ -158,6 +164,11 @@
       </div>
       <div id="panels">
         <section id="scene">
+          <div class="pair cityLinks">
+            <a href="./index.html?hub=1">街区</a
+            ><a id="editLift" href="./index.html?studio=1">造梯器</a
+            ><a href="./index.html?plaza=1">作品广场</a>
+          </div>
           <div class="row">
             <label for="model">电梯配置</label
             ><select id="model">
@@ -168,9 +179,9 @@
             </select>
           </div>
           <div class="pair">
-            <button id="filePick">导入清单</button><button id="folderPick">导入 .elvp 目录</button>
+            <button id="filePick">导入作品</button><button id="folderPick">导入 .elvp 目录</button>
           </div>
-          <input id="localFile" hidden type="file" accept=".json,.elvp" /><input
+          <input id="localFile" hidden type="file" accept=".json,.elvp,.bldg" /><input
             id="localFolder"
             hidden
             type="file"
