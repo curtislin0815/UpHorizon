@@ -1,0 +1,156 @@
+{
+  "id": "demo-mrl",
+  "name": "云亭 · L1",
+  "version": "2.0.0",
+  "floors": [
+    {
+      "id": 1,
+      "label": "1",
+      "height": 0
+    },
+    {
+      "id": 2,
+      "label": "2",
+      "height": 3.6
+    },
+    {
+      "id": 3,
+      "label": "3",
+      "height": 7.2
+    },
+    {
+      "id": 4,
+      "label": "4",
+      "height": 10.8
+    },
+    {
+      "id": 5,
+      "label": "5",
+      "height": 14.4
+    },
+    {
+      "id": 6,
+      "label": "6",
+      "height": 18
+    }
+  ],
+  "controller": {
+    "ratedSpeed": 2.5,
+    "maxAcceleration": 1.1,
+    "jerk": 1.6,
+    "levelingTolerance": 0.001,
+    "openMs": 1450,
+    "closeMs": 1700,
+    "dwellMs": 5200,
+    "nudgeMs": 20000
+  },
+  "protocolVersion": 2,
+  "drive": {
+    "radius": 0.32,
+    "ratio": 1,
+    "kind": "traction",
+    "counterweight": {
+      "mass": 1050
+    }
+  },
+  "track": {
+    "kind": "vertical",
+    "originY": 0
+  },
+  "deck": [
+    {
+      "id": 1,
+      "offset": 0,
+      "doors": {
+        "A": [
+          {
+            "index": 0,
+            "travel": -0.762
+          },
+          {
+            "index": 1,
+            "travel": 0.762
+          }
+        ]
+      }
+    }
+  ],
+  "modes": [
+    {
+      "id": "normal",
+      "priority": 0,
+      "block": [],
+      "speedLimit": 2.5
+    },
+    {
+      "id": "inspection_machine",
+      "priority": 30,
+      "block": ["HALL_CALL", "CAR_CALL", "DOOR_OPEN", "DOOR_CLOSE"],
+      "speedLimit": 0.4
+    },
+    {
+      "id": "inspection_cartop",
+      "priority": 40,
+      "block": ["HALL_CALL", "CAR_CALL", "DOOR_OPEN", "DOOR_CLOSE"],
+      "speedLimit": 0.5
+    },
+    {
+      "id": "out_of_service",
+      "priority": 100,
+      "block": ["HALL_CALL", "CAR_CALL", "DOOR_OPEN", "DOOR_CLOSE"],
+      "speedLimit": 0
+    }
+  ],
+  "components": [
+    {
+      "id": "stop",
+      "kind": "safety"
+    },
+    {
+      "id": "governor",
+      "kind": "safety"
+    },
+    {
+      "id": "gear",
+      "kind": "safety"
+    },
+    {
+      "id": "limitUpper",
+      "kind": "safety"
+    },
+    {
+      "id": "limitLower",
+      "kind": "safety"
+    },
+    {
+      "id": "buffer",
+      "kind": "safety"
+    },
+    {
+      "id": "carLock",
+      "kind": "lock"
+    },
+    {
+      "id": "landingLock",
+      "kind": "lock"
+    },
+    {
+      "id": "zone",
+      "kind": "zone"
+    },
+    {
+      "id": "level",
+      "kind": "level"
+    }
+  ],
+  "circuits": {
+    "safety": ["stop", "governor", "gear", "limitUpper", "limitLower", "buffer"],
+    "doorLock": ["carLock", "landingLock"]
+  },
+  "limits": {
+    "doorZone": 0.12,
+    "relevelSpeed": 0.12,
+    "stopDistance": 0.8,
+    "inspectionSpeed": 0.5
+  }
+}
