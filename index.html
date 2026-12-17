@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>云亭大厦 · L1 | Lift Lab</title>
     <link rel="icon" type="image/svg+xml" href="./logo.svg" />
-    <script type="module" crossorigin src="./assets/index-Brw0CiEv.js"></script>
+    <script type="module" crossorigin src="./assets/index-B6KBrR56.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-Bz8974D8.css">
   </head>
   <body>
@@ -232,6 +232,13 @@
               <option value="seg16">十六段码</option>
             </select>
           </div>
+          <div class="row" id="matrixOptions">
+            <label for="matrixMode">点阵显示</label>
+            <select id="matrixMode" aria-describedby="displayHelp">
+              <option value="gray">灰度 · 16 级</option>
+              <option value="binary">黑白 · 亮灭</option>
+            </select>
+          </div>
           <div class="row" id="segmentOptions" hidden>
             <label for="segmentStatus">右侧状态区</label>
             <select id="segmentStatus">
@@ -254,6 +261,7 @@
               <option value="red">朱红</option>
               <option value="mint">薄荷绿</option>
               <option value="ice">冰蓝</option>
+              <option value="white">纯白</option>
             </select>
           </div>
           <div class="row">
@@ -267,7 +275,7 @@
           <label class="row toggle" for="scroll"
             >楼层数字随行进方向滚动<input type="checkbox" id="scroll"
           /></label>
-          <small id="displayHelp">楼显特写可切换轿内和厅外。点阵屏支持滚动与箭头动画。</small>
+          <small id="displayHelp">楼显特写可切换轿内和厅外。</small>
           <small id="segmentHelp" hidden></small>
         </section>
         <section id="audio" hidden>
