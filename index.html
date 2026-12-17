@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>云亭大厦 · L1 | Lift Lab</title>
     <link rel="icon" type="image/svg+xml" href="./logo.svg" />
-    <script type="module" crossorigin src="./assets/index-B6KBrR56.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-Bz8974D8.css">
+    <script type="module" crossorigin src="./assets/index-CKGSPiAK.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-M3g4yjUg.css">
   </head>
   <body>
     <canvas id="world" aria-label="云亭大厦三维电梯厅" tabindex="0"></canvas>
@@ -48,6 +48,26 @@
       <div id="rigNote"></div>
       <label class="markerToggle"><input type="checkbox" checked id="showNames" />部件标注</label>
     </section>
+    <div id="touchMove" hidden>
+      <div id="moveStick" role="group" aria-label="移动摇杆，拖动控制方向和速度">
+        <svg
+          viewBox="0 0 100 100"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.6"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M44 15l6-5 6 5M85 44l5 6-5 6M44 85l6 5 6-5M15 44l-5 6 5 6" />
+        </svg>
+        <span></span>
+      </div>
+      <div id="flyHeight" hidden>
+        <button id="flyUp" aria-label="按住上升" data-icon="up"></button>
+        <button id="flyDown" aria-label="按住下降" data-icon="down"></button>
+      </div>
+    </div>
     <div id="aim" hidden></div>
     <div id="notice" role="status" hidden></div>
     <aside class="glass" id="stats">
@@ -99,6 +119,10 @@
       <h2>探索云亭大厦</h2>
       <p>点击墙上的按钮或用下方控制栏呼梯。开门后走进轿厢，选择 1–6 层，抵达后走出即可。</p>
       <dl>
+        <dt>触屏</dt>
+        <dd>
+          拖动左侧摇杆移动，推得越远走得越快。另一只手滑动场景环顾，轻点按钮呼梯。自由视角下按住右侧箭头升降。
+        </dd>
         <dt>W A S D</dt>
         <dd>前后左右移动</dd>
         <dt>鼠标 / Esc</dt>
